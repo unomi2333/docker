@@ -7,6 +7,6 @@ WORKDIR /Code
 ENV PATH="/Code/.venv/bin:$PATH"
 COPY pyproject.toml .python-version uv.lock ./
 RUN uv sync --locked
-COPY ingest_data.py .
+COPY ingest_data_parquet.py .
 
-ENTRYPOINT ["python","ingest_data.py" ]
+ENTRYPOINT ["python","ingest_data_parquet.py" ]

@@ -42,10 +42,10 @@ parse_dates = [
 @click.option('--chunksize', default=100000, type=int, help='Chunk size for ingestion')
 @click.option('--target-table', default='yellow_taxi_data', help='Target table name')
 def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, chunksize, target_table):
-    prefix='https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow'
-    url=f'{prefix}/yellow_tripdata_{year}-{month:02d}.csv.gz'
+    prefix='https://d37ci6vzurychx.cloudfront.net/trip-data'
+    url=f'{prefix}/green_tripdata_{year}-{month:02d}.parquet'
     engine = create_engine(f'postgresql://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}') 
-    df_iter = pd.read_csv(
+    df_iter = pd.read_parquet(
     url,
     dtype=dtype,
     parse_dates=parse_dates,
@@ -66,7 +66,7 @@ def run(pg_user, pg_pass, pg_host, pg_port, pg_db, year, month, chunksize, targe
                     )
 
 if __name__ == '__main__':
-    run()
+    run() 
 
 
 
