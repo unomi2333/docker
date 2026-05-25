@@ -40,7 +40,7 @@ tasks:
     outputFiles:
       - "*.csv"
     taskCache:
-      enable:true
+      enabled:true
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
     commands:
