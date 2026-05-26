@@ -40,7 +40,7 @@ tasks:
     outputFiles:
       - "*.csv"
     taskCache:
-      enabled:true
+      enabled: true
     taskRunner:
       type: io.kestra.plugin.core.runner.Process
     commands:
@@ -269,4 +269,4 @@ pluginDefaults:
     values:
       url: jdbc:postgresql://pgdatabase:5432/ny_taxi
       username: root
-      password: root
+      password: root  
